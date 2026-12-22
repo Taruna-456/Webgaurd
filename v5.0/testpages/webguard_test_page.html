@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WebGuard Controlled Test Page</title>
+<style>body{font-family:system-ui;max-width:700px;margin:40px auto;line-height:1.5}button{padding:8px 14px}</style>
+</head>
+<body>
+<h1>WebGuard controlled test page</h1>
+<p>This page is harmless. It deliberately contains patterns that WebGuard looks for, so you can check each detector.</p>
+
+<button onclick="document.getElementById('out').textContent='Inline handler clicked'">Inline handler button</button>
+<button id="inject">Insert a script dynamically</button>
+<p id="out"></p>
+
+<!-- Normal link: must NOT be flagged as an insecure resource -->
+<p><a href="http://example.com/">Plain http link (should not be flagged)</a></p>
+
+<!-- Hidden iframe -->
+<iframe src="about:blank" style="display:none"></iframe>
+<iframe src="about:blank" width="0" height="0"></iframe>
+
+<!-- Cross-origin script without SRI (expected: Missing SRI + cross-origin) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.21/lodash.min.js"></script>
+
+<!-- Insecure HTTP script from another host (expected: HIGH, script over HTTP) -->
+<script src="http://example.com/webguard-demo-does-not-exist.js"></script>
+
+<!-- Inline script with harmless examples of risky patterns -->
+<script>
+  var a = eval("1+1");
+  var f = new Function("return 2");
+  document.getElementById("out").innerHTML = "<em>innerHTML sink</em>";
+  var decoded = atob("SGVsbG8=");
+  var s = document.createElement("script");
+  setTimeout("void 0", 10);
+  var c = String.fromCharCode(72, 105);
+  document.write("");
+  decodeURIComponent("%41");
+</script>
+
+<script>
+  // Runs when you click the button AFTER you have scanned once,
+  // so WebGuard's MutationObserver can catch the new script.
+  document.getElementById("inject").addEventListener("click", function () {
+    var s = document.createElement("script");
+    s.textContent = "console.log('dynamic script inserted'); eval('0');";
+    document.body.appendChild(s);
+    document.getElementById("out").textContent = "Dynamic script inserted. Now click Scan again.";
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebGuard v5.0</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="brand"><span class="shield">◆</span><div><h1>WebGuard</h1><p>Browser Security Scanner · v5.0</p></div></div>
+      <span class="local">LOCAL SCAN</span>
+    </header>
+
+    <section class="hero">
+      <div><p class="eyebrow">CURRENT PAGE</p><h2 id="pageTitle">Ready to scan</h2><p id="pageUrl" class="muted">Open an HTTP or HTTPS webpage.</p></div>
+      <button id="scanButton">Scan website</button>
+    </section>
+
+    <p id="scanMessage" class="message" role="status">WebGuard is ready.</p>
+
+    <section class="risk-card" id="statusPanel">
+      <div class="risk-head"><div><p class="eyebrow">WEBGUARD RISK SCORE</p><div class="score-line"><strong id="riskScore">—</strong><span>/ 100</span></div></div><span id="statusBadge" class="badge neutral">NOT SCANNED</span></div>
+      <div class="bar"><div id="riskBar"></div></div>
+      <p id="statusText" class="muted">Run a scan to inspect this page.</p>
+      <p class="disclaimer">A heuristic score indicates investigation priority, not the probability that a page is malicious.</p>
+    </section>
+
+    <section class="section">
+      <div class="section-title"><h3>Page indicators</h3><span class="muted">Observed during scan</span></div>
+      <div class="stats">
+        <div class="stat"><strong id="externalScripts">—</strong><span>External scripts</span></div>
+        <div class="stat"><strong id="inlineScripts">—</strong><span>Inline scripts</span></div>
+        <div class="stat"><strong id="crossOrigin">—</strong><span>Cross-origin</span></div>
+        <div class="stat"><strong id="httpResources">—</strong><span>HTTP resources</span></div>
+        <div class="stat"><strong id="missingSRI">—</strong><span>Missing SRI</span></div>
+        <div class="stat"><strong id="hiddenFrames">—</strong><span>Hidden frames</span></div>
+        <div class="stat"><strong id="inlineHandlers">—</strong><span>Inline handlers</span></div>
+        <div class="stat"><strong id="dynamicScripts">—</strong><span>Dynamic scripts</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title"><h3>Security findings</h3><span id="findingCount" class="muted">0 findings</span></div>
+      <div id="findingsList" class="list empty">No scan results yet.</div>
+    </section>
+
+    <section class="section">
+      <div class="section-title"><h3>Resource inventory</h3><span id="resourceCount" class="muted">0 resources</span></div>
+      <div id="resourceList" class="list empty">No scan results yet.</div>
+    </section>
+
+    <section class="section">
+      <div class="section-title"><h3>Recent scans</h3><button id="clearHistory" class="text-button">Clear</button></div>
+      <div id="historyList" class="list empty">No saved scans.</div>
+    </section>
+
+    <footer><button id="downloadReport" class="secondary" disabled>Download JSON report</button><p>WebGuard v5.0 · Findings require human review.</p></footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

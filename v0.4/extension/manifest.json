@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "WebGuard",
+  "version": "0.4.0",
+  "description": "A browser security extension that analyses webpage scripts and resources for suspicious indicators.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "WebGuard Security Scanner"
+  }
+}

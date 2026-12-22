@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "WebGuard",
+  "version": "0.1.0",
+  "description": "An explainable browser extension for detecting suspicious webpage characteristics.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_title": "WebGuard",
+    "default_popup": "popup.html"
+  }
+}

@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebGuard</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>🛡 WebGuard</h1>
+            <p>Webpage Security Analyzer</p>
+        </header>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            Security Analysis Ready
+        </div>
+
+        <button id="scanButton">
+            Scan Current Page
+        </button>
+
+        <div id="loading" class="hidden">
+            Analyzing webpage...
+        </div>
+
+        <section id="results" class="hidden">
+
+            <h2>Scan Results</h2>
+
+            <div id="riskBox">
+                <p id="riskLevel">Unknown</p>
+                <h2 id="riskScore">0/100</h2>
+            </div>
+
+            <h3>Page Statistics</h3>
+
+            <div class="details">
+
+                <p>External scripts:
+                    <strong id="externalScripts">0</strong>
+                </p>
+
+                <p>Inline scripts:
+                    <strong id="inlineScripts">0</strong>
+                </p>
+
+                <p>Dynamically inserted scripts:
+                    <strong id="dynamicScripts">0</strong>
+                </p>
+
+                <p>Iframes:
+                    <strong id="iframes">0</strong>
+                </p>
+
+                <p>Hidden iframes:
+                    <strong id="hiddenIframes">0</strong>
+                </p>
+
+                <p>Event handlers:
+                    <strong id="eventHandlers">0</strong>
+                </p>
+
+            </div>
+
+            <h3>Detected Anomalies</h3>
+
+            <ul id="indicators"></ul>
+
+            <div id="cleanMessage" class="clean hidden">
+                ✓ No suspicious indicators detected.
+            </div>
+
+            <h3>Dynamic Activity Log</h3>
+
+            <div id="activityLog" class="activity-log">
+                <p class="empty-log">
+                    No dynamic scripts detected yet.
+                </p>
+            </div>
+
+            <p class="monitor-note">
+                Dynamic monitoring starts when you scan.
+                It remains active for this page session.
+            </p>
+
+        </section>
+
+        <footer>
+            WebGuard v0.3.0
+        </footer>
+
+    </div>
+
+    <script src="popup.js"></script>
+
+</body>
+</html>
+

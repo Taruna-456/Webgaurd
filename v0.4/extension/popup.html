@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebGuard Security Scanner</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+    <div class="container">
+
+        <header class="header">
+            <div>
+                <h1>WebGuard</h1>
+                <p>Advanced Web Security Scanner</p>
+            </div>
+            <span class="version">v0.4.0</span>
+        </header>
+
+        <section class="scan-section">
+            <button id="scanButton">Scan Current Website</button>
+            <p id="scanMessage">Ready to analyse this webpage.</p>
+        </section>
+
+        <section class="security-section">
+            <h2>Security Assessment</h2>
+
+            <div id="statusPanel" class="status-panel">
+                <span id="statusBadge">NOT SCANNED</span>
+                <p id="statusText">Start a scan to view security findings.</p>
+            </div>
+
+            <div class="risk-container">
+                <div class="risk-heading">
+                    <span>Risk Score</span>
+                    <strong id="riskScore">0/100</strong>
+                </div>
+
+                <div class="progress-background">
+                    <div id="riskBar" class="progress-bar"></div>
+                </div>
+
+                <p id="riskLabel">Awaiting scan</p>
+            </div>
+        </section>
+
+        <section class="resource-section">
+            <h2>Resource Analysis</h2>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <strong id="externalScripts">0</strong>
+                    <span>External Scripts</span>
+                </div>
+
+                <div class="stat-card">
+                    <strong id="inlineScripts">0</strong>
+                    <span>Inline Scripts</span>
+                </div>
+
+                <div class="stat-card">
+                    <strong id="sameOrigin">0</strong>
+                    <span>Same-Origin</span>
+                </div>
+
+                <div class="stat-card">
+                    <strong id="crossOrigin">0</strong>
+                    <span>Cross-Origin</span>
+                </div>
+
+                <div class="stat-card">
+                    <strong id="httpResources">0</strong>
+                    <span>HTTP Resources</span>
+                </div>
+
+                <div class="stat-card">
+                    <strong id="missingSRI">0</strong>
+                    <span>Missing SRI</span>
+                </div>
+
+                <div class="stat-card">
+                    <strong id="asyncScripts">0</strong>
+                    <span>Async Scripts</span>
+                </div>
+
+                <div class="stat-card">
+                    <strong id="deferScripts">0</strong>
+                    <span>Deferred Scripts</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="details-section">
+            <h2>Resource Details</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Resource</th>
+                            <th>Type</th>
+                            <th>Origin</th>
+                            <th>Indicators</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="resourceList">
+                        <tr>
+                            <td colspan="4">No resources analysed yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="findings-section">
+            <h2>Security Findings</h2>
+
+            <ul id="findingsList">
+                <li>No scan performed yet.</li>
+            </ul>
+        </section>
+
+        <section class="activity-section">
+            <h2>Dynamic Activity Log</h2>
+
+            <div id="dynamicLog" class="activity-log">
+                <p>No dynamic activity recorded yet.</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>WebGuard v0.4.0 | Browser Security Analysis</p>
+            <small>Detection indicators are not proof of malicious activity.</small>
+        </footer>
+
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
+
